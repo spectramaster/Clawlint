@@ -1,0 +1,70 @@
+{
+  "name": "clawlint",
+  "version": "1.0.0",
+  "description": "Convention enforcer for OpenClaw deployments — catch config drift before it breaks your agents",
+  "keywords": [
+    "openclaw",
+    "clawdbot",
+    "moltbot",
+    "ai-agent",
+    "linter",
+    "configuration",
+    "convention",
+    "drift"
+  ],
+  "license": "MIT",
+  "author": "clawlint contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spectramaster/clawlint.git"
+  },
+  "homepage": "https://github.com/spectramaster/clawlint#readme",
+  "bugs": {
+    "url": "https://github.com/spectramaster/clawlint/issues"
+  },
+  "bin": {
+    "clawlint": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "skill",
+    "hooks",
+    ".clawconventions.example.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "cron-parser": "^4.9.0",
+    "glob": "^10.3.0",
+    "json5": "^2.2.3",
+    "yaml": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}

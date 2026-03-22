@@ -1,0 +1,7 @@
+[
+  {
+    "name": "Daily_Summary",
+    "agentId": "telegram-bot",
+    "schedule": { "expr": "0 9 * * *" }
+  }
+]

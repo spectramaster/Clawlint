@@ -1,0 +1,15 @@
+{
+  "agents": {
+    "list": [
+      { "id": "main-agent", "name": "Main Agent" },
+      { "id": "telegram-bot", "name": "Telegram Bot" }
+    ]
+  },
+  "keychain": [
+    { "service": "openclaw.telegram-bot", "account": "bot-token" },
+    { "service": "openclaw.api-key", "account": "api" }
+  ],
+  "channels": [
+    { "id": "telegram", "agentId": "telegram-bot" }
+  ]
+}

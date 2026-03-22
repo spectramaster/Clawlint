@@ -1,0 +1,34 @@
+# .clawconventions.example.yml
+# Annotated reference configuration for ClawLint.
+
+version: "1"
+
+naming:
+  # Agent IDs in openclaw.json -> agents.list[].id
+  agent_id: "^[a-z][a-z0-9-]*$"
+  # Keychain service template in openclaw.json -> keychain[].service
+  keychain_service: "openclaw.{service}"
+  # Env-var template for shell exports and security -s lookups
+  env_var: "OPENCLAW_{SERVICE}"
+  # Cron job name regex in cron/jobs.json -> [].name
+  cron_job_id: "^[a-z][a-z0-9-]*$"
+
+agent_files:
+  required:
+    - "agent.md"
+    - "SOUL.md"
+  recommended:
+    - "TOOLS.md"
+    - "AGENTS.md"
+
+secrets:
+  must_exist_in:
+    - type: "env_file"
+      path: "openclaw-env.sh"
+    - type: "env_file"
+      path: "secrets.sh"
+
+cross_references:
+  agent_dirs: true
+  cron_agent_ids: true
+  binding_agent_ids: true

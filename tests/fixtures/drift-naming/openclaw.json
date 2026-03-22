@@ -1,0 +1,14 @@
+{
+  "agents": {
+    "list": [
+      { "id": "Main_Agent", "name": "Main Agent (bad ID: underscore + uppercase)" },
+      { "id": "telegram-bot", "name": "Telegram Bot" }
+    ]
+  },
+  "keychain": [
+    { "service": "openclaw-telegram-bot", "account": "bot-token" }
+  ],
+  "channels": [
+    { "id": "telegram", "agentId": "telegram-bot" }
+  ]
+}

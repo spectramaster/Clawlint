@@ -1,0 +1,7 @@
+[
+  {
+    "name": "orphan-job",
+    "agentId": "ghost-agent",
+    "schedule": { "expr": "0 0 * * *" }
+  }
+]

@@ -1,0 +1,86 @@
+#!/bin/sh
+# ClawLint pre-commit hook
+#
+# Automatically runs convention checks when OpenClaw config files are staged.
+#
+# Installation:
+#   cp hooks/pre-commit .git/hooks/pre-commit
+#   chmod +x .git/hooks/pre-commit
+#
+# To skip in emergencies (not recommended):
+#   git commit --no-verify
+
+# Check if any OpenClaw-related files are staged
+CHANGED=$(git diff --cached --name-only | grep -E '(^|/)(openclaw\.json|openclaw-env\.sh|secrets\.sh)$|(^|/)agents/|(^|/)cron/' || true)
+
+if [ -z "$CHANGED" ]; then
+  # No OpenClaw files changed — skip check
+  exit 0
+fi
+
+echo "🦞 ClawLint: Checking configuration conventions..."
+echo ""
+
+detect_root() {
+  case "$1" in
+    openclaw.json|openclaw-env.sh|secrets.sh|agents/*|cron/*)
+      printf '.\n'
+      ;;
+    */openclaw.json|*/openclaw-env.sh|*/secrets.sh)
+      dirname "$1"
+      ;;
+    */agents/*)
+      printf '%s\n' "${1%/agents/*}"
+      ;;
+    */cron/*)
+      printf '%s\n' "${1%/cron/*}"
+      ;;
+  esac
+}
+
+run_check() {
+  if command -v clawlint >/dev/null 2>&1; then
+    clawlint check --root "$1"
+    return $?
+  fi
+
+  if command -v npx >/dev/null 2>&1; then
+    npx --yes clawlint check --root "$1"
+    return $?
+  fi
+
+  echo "⚠️  clawlint not found. Install with: npm install -g clawlint"
+  return 0
+}
+
+if [ -n "$CLAWLINT_ROOT" ]; then
+  ROOTS=$CLAWLINT_ROOT
+else
+  ROOTS=$(printf '%s\n' "$CHANGED" | while IFS= read -r path; do
+    detect_root "$path"
+  done | sed '/^$/d' | sort -u)
+fi
+
+EXIT_CODE=0
+OLD_IFS=$IFS
+IFS='
+'
+for ROOT in $ROOTS; do
+  echo "Checking root: $ROOT"
+  run_check "$ROOT"
+  STATUS=$?
+  if [ $STATUS -ne 0 ]; then
+    EXIT_CODE=$STATUS
+  fi
+done
+IFS=$OLD_IFS
+
+if [ $EXIT_CODE -ne 0 ]; then
+  echo ""
+  echo "❌ Convention violations found. Fix them before committing."
+  echo "   Run: clawlint fix --root <detected-root>"
+  echo "   Or:  clawlint check --root <detected-root> --format json"
+  exit 1
+fi
+
+echo "✅ All conventions pass."

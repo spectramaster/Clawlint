@@ -1,0 +1,7 @@
+[
+  {
+    "name": "daily-task",
+    "agentId": "main-agent",
+    "schedule": { "expr": "0 8 * * *" }
+  }
+]

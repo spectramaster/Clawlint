@@ -1,0 +1,12 @@
+[
+  {
+    "name": "daily-summary",
+    "agentId": "main-agent",
+    "schedule": { "expr": "0 9 * * *" }
+  },
+  {
+    "name": "hourly-check",
+    "agentId": "telegram-bot",
+    "schedule": { "expr": "0 * * * *" }
+  }
+]

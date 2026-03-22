@@ -1,0 +1,9 @@
+{
+  "agents": {
+    "list": [
+      { "id": "main-agent", "name": "Main Agent" }
+    ]
+  },
+  "keychain": [],
+  "channels": []
+}
