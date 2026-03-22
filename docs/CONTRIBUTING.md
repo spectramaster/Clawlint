@@ -8,8 +8,8 @@ Thank you for your interest in contributing to ClawLint! This guide will help yo
 
 ```bash
 # Enter your local checkout
-git clone https://github.com/spectramaster/Openlint.git
-cd Openlint
+git clone https://github.com/spectramaster/Clawlint.git
+cd Clawlint
 
 # Install dependencies
 npm install

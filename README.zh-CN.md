@@ -17,7 +17,7 @@ OpenClaw 部署的约定执行器。在配置漂移破坏 AI Agent 运行时行�
 | 字段 | 值 |
 |------|-----|
 | 包名 | `clawlint` |
-| 仓库 | `github.com/spectramaster/Openlint` |
+| 仓库 | `github.com/spectramaster/Clawlint` |
 | 主命令 | `clawlint check --root ~/.openclaw` |
 | 语言 | TypeScript / Node.js ≥ 18 |
 | 协议 | MIT |

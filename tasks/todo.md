@@ -60,16 +60,17 @@
 
 - [x] Inventory branding and formatting inconsistencies in docs/metadata
 - [x] Fix prose/title capitalization while preserving command/package casing
-- [x] Align repository references with `spectramaster/Openlint`
+- [x] Align repository references with the canonical GitHub repo path `spectramaster/Clawlint`
 - [x] Verify no unintended lowercase brand references remain
-- [ ] Commit and push the documentation refresh
+- [x] Commit and push the documentation refresh
 
 ### Review
 
 - Completed:
   - Updated the top-level English and Chinese READMEs so product references use `ClawLint` while command/package identifiers remain lowercase `clawlint`.
-  - Updated repository references to `spectramaster/Openlint` in the main READMEs, contributor docs, and `package.json` metadata.
+  - Updated repository references in the main READMEs, contributor docs, and `package.json` metadata to the canonical GitHub repo path `spectramaster/Clawlint`.
   - Normalized package metadata branding by changing the author label to `ClawLint contributors`.
 - Verified:
   - Targeted searches confirmed the old `spectramaster/clawlint` repository path and the obvious lowercase title/prose references are gone from the edited docs.
   - `npm pack --dry-run --cache /tmp/openlint-doc-cache` passed after the metadata update.
+  - A live `git push` to `https://github.com/spectramaster/Openlint.git` succeeded but returned GitHub's redirect notice to `https://github.com/spectramaster/Clawlint.git`, so the docs and metadata were corrected to the canonical destination.

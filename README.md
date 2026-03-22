@@ -17,7 +17,7 @@ Convention enforcer for OpenClaw deployments. Catches configuration drift across
 | Field | Value |
 |-------|-------|
 | Package name | `clawlint` |
-| Repository | `github.com/spectramaster/Openlint` |
+| Repository | `github.com/spectramaster/Clawlint` |
 | Primary command | `clawlint check --root ~/.openclaw` |
 | Language | TypeScript / Node.js ≥ 18 |
 | License | MIT |

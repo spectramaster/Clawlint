@@ -16,11 +16,11 @@
   "author": "ClawLint contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/spectramaster/Openlint.git"
+    "url": "https://github.com/spectramaster/Clawlint.git"
   },
-  "homepage": "https://github.com/spectramaster/Openlint#readme",
+  "homepage": "https://github.com/spectramaster/Clawlint#readme",
   "bugs": {
-    "url": "https://github.com/spectramaster/Openlint/issues"
+    "url": "https://github.com/spectramaster/Clawlint/issues"
   },
   "bin": {
     "clawlint": "./dist/index.js"
