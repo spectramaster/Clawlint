@@ -55,3 +55,21 @@
 - Resolved:
   - Target GitHub repository URL provided: `git@github.com:spectramaster/Openlint.git`.
   - HTTPS remote URL provided and usable: `https://github.com/spectramaster/Openlint.git`.
+
+## Doc Branding Cleanup
+
+- [x] Inventory branding and formatting inconsistencies in docs/metadata
+- [x] Fix prose/title capitalization while preserving command/package casing
+- [x] Align repository references with `spectramaster/Openlint`
+- [x] Verify no unintended lowercase brand references remain
+- [ ] Commit and push the documentation refresh
+
+### Review
+
+- Completed:
+  - Updated the top-level English and Chinese READMEs so product references use `ClawLint` while command/package identifiers remain lowercase `clawlint`.
+  - Updated repository references to `spectramaster/Openlint` in the main READMEs, contributor docs, and `package.json` metadata.
+  - Normalized package metadata branding by changing the author label to `ClawLint contributors`.
+- Verified:
+  - Targeted searches confirmed the old `spectramaster/clawlint` repository path and the obvious lowercase title/prose references are gone from the edited docs.
+  - `npm pack --dry-run --cache /tmp/openlint-doc-cache` passed after the metadata update.

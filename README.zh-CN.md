@@ -4,7 +4,7 @@
 
 ---
 
-# clawlint
+# ClawLint
 
 **npm 包名：** `clawlint` | **安装：** `npm install -g clawlint`
 
@@ -17,7 +17,7 @@ OpenClaw 部署的约定执行器。在配置漂移破坏 AI Agent 运行时行�
 | 字段 | 值 |
 |------|-----|
 | 包名 | `clawlint` |
-| 仓库 | `github.com/spectramaster/clawlint` |
+| 仓库 | `github.com/spectramaster/Openlint` |
 | 主命令 | `clawlint check --root ~/.openclaw` |
 | 语言 | TypeScript / Node.js ≥ 18 |
 | 协议 | MIT |
@@ -50,7 +50,7 @@ OpenClaw 是基于平面文件驱动的 AI Agent 框架。配置分散在多个�
 | Cron 无效 | `schedule.expr` 不是有效的 5 字段 Cron 表达式 |
 | Cron 无效 | 两个 Job 同名 |
 
-`openclaw doctor` 只做 JSON Schema 验证。`clawlint` 验证跨文件一致性、命名约定和结构完整性。
+`openclaw doctor` 只做 JSON Schema 验证。ClawLint 验证跨文件一致性、命名约定和结构完整性。
 
 ---
 

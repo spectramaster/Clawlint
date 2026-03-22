@@ -4,7 +4,7 @@
 
 ---
 
-# clawlint
+# ClawLint
 
 **npm package:** `clawlint` | **install:** `npm install -g clawlint`
 
@@ -17,7 +17,7 @@ Convention enforcer for OpenClaw deployments. Catches configuration drift across
 | Field | Value |
 |-------|-------|
 | Package name | `clawlint` |
-| Repository | `github.com/spectramaster/clawlint` |
+| Repository | `github.com/spectramaster/Openlint` |
 | Primary command | `clawlint check --root ~/.openclaw` |
 | Language | TypeScript / Node.js ≥ 18 |
 | License | MIT |
@@ -49,7 +49,7 @@ OpenClaw is a flat-file-driven AI agent framework. Configuration is spread acros
 | Cron invalid | `schedule.expr` is not a valid 5-field cron expression |
 | Cron invalid | Two jobs share the same `name` |
 
-`openclaw doctor` only validates JSON schema. `clawlint` validates cross-file consistency, naming conventions, and structural completeness.
+`openclaw doctor` only validates JSON schema. ClawLint validates cross-file consistency, naming conventions, and structural completeness.
 
 ---
 

@@ -13,14 +13,14 @@
     "drift"
   ],
   "license": "MIT",
-  "author": "clawlint contributors",
+  "author": "ClawLint contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/spectramaster/clawlint.git"
+    "url": "https://github.com/spectramaster/Openlint.git"
   },
-  "homepage": "https://github.com/spectramaster/clawlint#readme",
+  "homepage": "https://github.com/spectramaster/Openlint#readme",
   "bugs": {
-    "url": "https://github.com/spectramaster/clawlint/issues"
+    "url": "https://github.com/spectramaster/Openlint/issues"
   },
   "bin": {
     "clawlint": "./dist/index.js"
